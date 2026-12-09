@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-014837-13E3-gao-li-2020-conjecture-6-2",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P_n$ denote the path graph on $n$ vertices. For all integers $1<i\\le j$, the strong product $P_i\\boxtimes P_j$ has the complete maximal identity property if and only if $i=2$ and either $j=2$ or $j\\equiv 1\\pmod 3$. The case $i=j=2$ gives $K_4$.\n\nIn the strong product, distinct vertex pairs are adjacent exactly when in each coordinate the two entries are equal or adjacent in the corresponding path. A connected graph has the complete maximal identity property if for every choice of sink $s$, the maximal stable configuration is the recurrent identity of the sandpile group with sink $s$.",
+          "title": "Gao–Li Conjecture 6.2 on complete maximal identity in strong products of paths",
+          "value": "This classification determines exactly which strong products of two nontrivial paths have the same maximal stable and recurrent identity configurations for every sink. It extends the paper’s width-two result to all ordered dimensions."
+        },
+        "zh": {
+          "statement": "设 $P_n$ 为有 $n$ 个顶点的路径图。对所有满足 $1<i\\le j$ 的整数，强积 $P_i\\boxtimes P_j$ 具有完全最大恒等性质，当且仅当 $i=2$，并且 $j=2$ 与 $j\\equiv 1\\pmod 3$ 至少有一个成立。其中 $i=j=2$ 时得到 $K_4$。\n\n在强积中，两个不同的顶点对相邻，当且仅当它们在每个坐标上的分量在对应路径图中相同或相邻。若对每个汇点 $s$，最大稳定配置都是以 $s$ 为汇点的沙堆群的常返恒等元，则称该连通图具有完全最大恒等性质。",
+          "title": "Gao–Li 猜想 6.2：路径图强积的完全最大恒等性质",
+          "value": "此分类精确刻画了哪些非平凡路径图的强积对每个汇点都以最大稳定配置为常返恒等元，把原文宽度为 2 的结果推广到所有有序尺寸。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yibo Gao",
+          "Rupert Li"
+        ],
+        "locator": "§6, Conjecture 6.2, p. 23 of arXiv:2008.10079v1",
+        "path": "README.md",
+        "prior_credit": "Gao and Li prove the full width-two case in Proposition 6.1 and report a SageMath check for 1 < i ≤ j ≤ 100. The fixed TrureTuring theorem GaoLiStrongPath.gao_li_conjecture62 proves the complete equivalence, including the exclusion of every ordered grid of width at least three.",
+        "revision": "f0ec5885d4e5da679cd99833673ddab9c97967ff",
+        "sha256": "3fdd074149b35c3b7cf75aff0e678b750198772a117e1750a8f1608fa8f8a84d"
+      },
+      "state": "preparing",
+      "target_digest": "0b5281546b4c3902e67dac840ad82f442bb6b327ff22a04e93602a0ffbcd1247"
+    }
+  }
 }
