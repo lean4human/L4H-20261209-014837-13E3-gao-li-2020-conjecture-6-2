@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Includes squares and the smallest pair (2,2).",
+      "clause": "ordered-path-sizes",
+      "conclusion": "The classification applies to every admissible ordered pair.",
+      "definitions": "The two factors are Mathlib path graphs on Fin i and Fin j.",
+      "dependencies": "Mathlib SimpleGraph.pathGraph.",
+      "hypotheses": "Both paths have at least two vertices, and their widths are ordered.",
+      "nonvacuity": "There are arbitrarily large admissible pairs.",
+      "quantifiers": "All integer vertex counts 1 < i ≤ j, represented by natural numbers with 2 ≤ i and i ≤ j.",
+      "scope_and_credit": "Gao and Li, §6, Proposition 6.1 and Conjecture 6.2, arXiv v1 pp. 22–23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical vertex pairs are excluded by looplessness. P₂ strong P₂ gives K₄.",
+      "clause": "strong-product",
+      "conclusion": "The union of the two adjacency relations realizes the strong product.",
+      "definitions": "The Cartesian part changes one coordinate along a path edge while fixing the other. The tensor part changes both coordinates along path edges.",
+      "dependencies": "Mathlib SimpleGraph.boxProd and pathGraph.",
+      "hypotheses": "Each factor is a finite simple path in this target.",
+      "nonvacuity": "Every vertex is reachable by successive Cartesian edges along the two paths.",
+      "quantifiers": "All pairs of vertices of the product graph.",
+      "scope_and_credit": "Gao and Li, §6, pp. 21–22, graph-product definitions and Figure 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All corner, boundary and interior sinks are included whenever present.",
+      "clause": "every-sink",
+      "conclusion": "The same maximal-stable rule is imposed at each sink on its nonsink coordinates.",
+      "definitions": "Complete maximal identity is maximal identity at each sink.",
+      "dependencies": "Definitions 3.1 and 3.2, §3, printed pp. 7–8.",
+      "hypotheses": "The strong product is connected and nontrivial on the target domain.",
+      "nonvacuity": "Fin i × Fin j contains at least four vertices on this domain.",
+      "quantifiers": "Every vertex of the product graph can serve as the sink.",
+      "scope_and_credit": "Gao and Li define this property and use it in Conjecture 6.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Edges to the sink still contribute to the full degree. The sink is removed from both matrix indices and the configuration.",
+      "clause": "integer-sink-image",
+      "conclusion": "Integer range membership is equivalence to the zero vector, hence equality to the unique recurrent identity.",
+      "definitions": "The integer degree-minus-adjacency matrix is restricted to nonsink rows and columns. The vector uses degree in the full product graph minus one.",
+      "dependencies": "Mathlib lapMatrix, submatrix and mulVecLin. Paper §2, Definitions 2.1–2.3 and Lemma 3.1.",
+      "hypotheses": "The maximal stable configuration is recurrent for these connected sandpiles.",
+      "nonvacuity": "The image is taken over the integers, so invertibility over the rationals alone does not imply membership.",
+      "quantifiers": "For each sink, the integer equation must admit a solution vector indexed by nonsink vertices.",
+      "scope_and_credit": "Gao and Li, pp. 3–8, identify the recurrent identity via the reduced-Laplacian equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The separate (2,2) case is included. The general claim has no upper size bound.",
+      "clause": "classification",
+      "conclusion": "The width-two cases are exactly length two or residue one modulo three. All widths at least three are excluded.",
+      "definitions": "Nat.mod expresses the residue of the second path size modulo three.",
+      "dependencies": "Proposition 6.1 supplies width two. The fixed TrureTuring theorem GaoLiStrongPath.gao_li_conjecture62 combines its width-two theorem and the unrestricted width-at-least-three exclusion.",
+      "hypotheses": "The lower bound and ordering apply to both directions of the equivalence.",
+      "nonvacuity": "Pairs (2,2) and (2,4) are positive cases, and Proposition 6.1 rules out (2,3).",
+      "quantifiers": "The equivalence holds at every ordered pair of nontrivial path sizes.",
+      "scope_and_credit": "Gao and Li, Conjecture 6.2, p. 23. Their SageMath check is bounded by j ≤ 100. The later Lean proof credits TrureTuring at 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "caa9d744402687961f3cff4b8b570f4bb3138c9b66a7373a2ba970df8faa7bfc",
+  "repository": "lean4human/L4H-20261209-014837-13E3-gao-li-2020-conjecture-6-2",
+  "reviewer_operation": "site-review-ldz696hbqxkxJUsUB-Hyvu_gCkZiEmtp6oDGFUY_AoI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed preprint identifies the exact graph product, the original authors, the complete maximal-identity definition and the ordered size domain. Proposition 6.1 gives the width-two equivalence, so the original conjectural exclusion and the previously established inclusion together give exactly the displayed classification. The decoded Chinese and English publication fields preserve the full scope. The preparation input and official Target.lean have identical bytes. The recurrent zero-class characterization is the integer image test in Lean. The fixed upstream theorem addresses every pair in the target, including the unbounded range of wider grids.",
+  "source_digest": "3fdd074149b35c3b7cf75aff0e678b750198772a117e1750a8f1608fa8f8a84d",
+  "target_id": "proposition"
+}

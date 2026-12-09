@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For all integers $1<i\\le j$",
+      "id": "ordered-path-sizes",
+      "lean_fragment": "∀ i j : ℕ, 2 ≤ i → i ≤ j →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct vertex pairs are adjacent exactly when in each coordinate the two entries are equal or adjacent",
+      "id": "strong-product",
+      "lean_fragment": "Adj x y := (G.boxProd H).Adj x y ∨ (G.Adj x.1 y.1 ∧ H.Adj x.2 y.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every choice of sink $s$, the maximal stable configuration is the recurrent identity",
+      "id": "every-sink",
+      "lean_fragment": "∀ s : Fin i × Fin j,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "this configuration lies in the integer image",
+      "id": "integer-sink-image",
+      "lean_fragment": "(fun v : {v : Fin i × Fin j // v ≠ s} => ((GaoLi62.grid i j).degree v.val : ℤ) - 1) ∈\n      LinearMap.range (((GaoLi62.grid i j).lapMatrix ℤ).submatrix",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if and only if $i=2$ and either $j=2$ or $j\\equiv 1\\pmod 3$",
+      "id": "classification",
+      "lean_fragment": "GaoLi62.completeMaximalIdentity i j ↔ i = 2 ∧ (j = 2 ∨ j % 3 = 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f0ec5885d4e5da679cd99833673ddab9c97967ff",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition classifies all ordered pairs of nontrivial path sizes by the integer reduced-Laplacian condition at every sink. It includes the complete graph K₄ and keeps the full modulus-three criterion.",
+      "credit": "Yibo Gao and Rupert Li pose Conjecture 6.2 in arXiv:2008.10079v1 (23 August 2020), §6 p. 23. They prove the width-two classification in Proposition 6.1 and report a check up to j = 100. TrureTuring supplies the full Lean proof at 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2. https://arxiv.org/html/2008.10079v1#S6.Thmtheorem2",
+      "motivation": "The authors study when one distinguished chip configuration represents the sandpile identity for every choice of sink. After classifying strong path products of width two, they ask whether wider products can have that property.",
+      "statement": "Let $P_n$ denote the path graph on $n$ vertices. For all integers $1<i\\le j$, the strong product $P_i\\boxtimes P_j$ has the complete maximal identity property if and only if $i=2$ and either $j=2$ or $j\\equiv 1\\pmod 3$. The case $i=j=2$ gives $K_4$.\n\nIn the strong product, distinct vertex pairs are adjacent exactly when in each coordinate the two entries are equal or adjacent in the corresponding path. A connected graph has the complete maximal identity property if for every choice of sink $s$, the maximal stable configuration is the recurrent identity of the sandpile group with sink $s$.",
+      "title": "Gao–Li Conjecture 6.2 on complete maximal identity in strong products of paths"
+    },
+    "zh": {
+      "contribution": "冻结命题用每个汇点的整系数约化拉普拉斯像条件，分类所有按大小排序的非平凡路径图的强积，包含完全图 K₄ 和模三余一的情形。",
+      "credit": "Yibo Gao 与 Rupert Li 在 2020 年 8 月 23 日的 arXiv:2008.10079v1 第 6 节第 23 页提出猜想 6.2，在命题 6.1 证明宽度为二的分类，并报告 j ≤ 100 的计算核验。完整 Lean 证明来自 TrureTuring 固定提交 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2。https://arxiv.org/html/2008.10079v1#S6.Thmtheorem2",
+      "motivation": "作者研究最大稳定配置何时对每个汇点都是沙堆群的恒等元。在完成宽度为二的路径强积分类后，他们进一步询问更宽的强积能否具有该性质。",
+      "statement": "设 $P_n$ 为有 $n$ 个顶点的路径图。对所有满足 $1<i\\le j$ 的整数，强积 $P_i\\boxtimes P_j$ 具有完全最大恒等性质，当且仅当 $i=2$，并且 $j=2$ 与 $j\\equiv 1\\pmod 3$ 至少有一个成立。其中 $i=j=2$ 时得到 $K_4$。\n\n在强积中，两个不同的顶点对相邻，当且仅当它们在每个坐标上的分量在对应路径图中相同或相邻。若对每个汇点 $s$，最大稳定配置都是以 $s$ 为汇点的沙堆群的常返恒等元，则称该连通图具有完全最大恒等性质。",
+      "title": "Gao–Li 猜想 6.2：路径图强积的完全最大恒等性质"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-014837-13E3-gao-li-2020-conjecture-6-2",
+  "review_scope": {
+    "boundary_cases": "The pair (2,2) is K₄. There is no upper bound on j. All sinks, including endpoints and corners, are included.",
+    "correspondence": {
+      "conclusion": "Complete maximal identity holds exactly when i = 2 and j = 2 or j has residue one modulo three.",
+      "correspondence": "Fin i and Fin j index the paths. The matrix removes the sink row and column. The maximal stable configuration is always recurrent, and an integer preimage is equivalent to being in the zero class. The two implications therefore preserve the original classification.",
+      "definitions": "The strong product is the union of Cartesian and tensor edges. The maximal stable configuration is degree minus one at nonsinks. The recurrent identity is the recurrent member of the zero class.",
+      "hypotheses": "Two nontrivial path factors ordered by their vertex counts. At every vertex chosen as sink, use the reduced integer Laplacian of the full strong product.",
+      "reviewer": "site-review-ldz696hbqxkxJUsUB-Hyvu_gCkZiEmtp6oDGFUY_AoI",
+      "scope": "Full Conjecture 6.2 in the fixed preprint. Question 3.5 concerns odd-order biconnected graphs, Conjecture 5.3 concerns complete identity after leaf attachment, and Conjecture 6.4 concerns Cartesian clique–path products.",
+      "source_statement": "Conjecture 6.2, arXiv:2008.10079v1, §6 p. 23, classifies strong products P_i and P_j for 1 < i ≤ j. Proposition 6.1 supplies the positive direction for the listed width-two examples."
+    },
+    "dependencies": "arXiv:2008.10079v1 Definitions 2.1–2.3 and 3.1–3.2, Lemma 3.1, §6 and Proposition 6.1. The frozen Lean target uses Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Finite simple connected strong products with natural vertex counts 2 ≤ i ≤ j, integer chip vectors and integer reduced Laplacians.",
+    "nonvacuity": "The smallest grid has four vertices. Proposition 6.1 gives both positive and negative cases within the width-two family.",
+    "preparer": "site-publication-f0ec5885d4e5da679cd99833673ddab9c97967ff",
+    "reviewer": "site-review-ldz696hbqxkxJUsUB-Hyvu_gCkZiEmtp6oDGFUY_AoI",
+    "source_sha256": "3fdd074149b35c3b7cf75aff0e678b750198772a117e1750a8f1608fa8f8a84d",
+    "target_digest": "0b5281546b4c3902e67dac840ad82f442bb6b327ff22a04e93602a0ffbcd1247"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yibo Gao",
+      "Rupert Li"
+    ],
+    "locator": "§6, Conjecture 6.2, p. 23 of arXiv:2008.10079v1",
+    "path": "README.md",
+    "prior_credit": "Gao and Li prove the full width-two case in Proposition 6.1 and report a SageMath check for 1 < i ≤ j ≤ 100. The fixed TrureTuring theorem GaoLiStrongPath.gao_li_conjecture62 proves the complete equivalence, including the exclusion of every ordered grid of width at least three.",
+    "revision": "f0ec5885d4e5da679cd99833673ddab9c97967ff",
+    "sha256": "3fdd074149b35c3b7cf75aff0e678b750198772a117e1750a8f1608fa8f8a84d"
+  },
+  "source_digest": "3fdd074149b35c3b7cf75aff0e678b750198772a117e1750a8f1608fa8f8a84d",
+  "sources": {
+    "README.md": {
+      "sha256": "3fdd074149b35c3b7cf75aff0e678b750198772a117e1750a8f1608fa8f8a84d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Hasse\nimport Mathlib.Combinatorics.SimpleGraph.LapMatrix\nimport Mathlib.Combinatorics.SimpleGraph.Prod\n\n/-- The Cartesian edges and the edges that move along both factors. -/\ndef GaoLi62.strongProduct {V W : Type*} (G : SimpleGraph V) (H : SimpleGraph W) :\n    SimpleGraph (V × W) where\n  Adj x y := (G.boxProd H).Adj x y ∨ (G.Adj x.1 y.1 ∧ H.Adj x.2 y.2)\n  symm.symm x y h := by\n    rcases h with h | h\n    · exact Or.inl h.symm\n    · exact Or.inr ⟨h.1.symm, h.2.symm⟩\n  loopless.irrefl x h := by\n    rcases h with h | h\n    · exact (G.boxProd H).loopless.irrefl _ h\n    · exact G.loopless.irrefl _ h.1\n\ninstance {V W : Type*} [DecidableEq V] [DecidableEq W]\n    (G : SimpleGraph V) (H : SimpleGraph W) [DecidableRel G.Adj] [DecidableRel H.Adj] :\n    DecidableRel (GaoLi62.strongProduct G H).Adj := by\n  intro x y\n  change Decidable (((G.Adj x.1 y.1 ∧ x.2 = y.2) ∨\n    (H.Adj x.2 y.2 ∧ x.1 = y.1)) ∨ (G.Adj x.1 y.1 ∧ H.Adj x.2 y.2))\n  infer_instance\n\nabbrev GaoLi62.grid (i j : ℕ) : SimpleGraph (Fin i × Fin j) :=\n  GaoLi62.strongProduct (SimpleGraph.pathGraph i) (SimpleGraph.pathGraph j)\n\n/-- The maximal stable vector has zero class in the integer sandpile group at each sink. -/\ndef GaoLi62.completeMaximalIdentity (i j : ℕ) : Prop :=\n  ∀ s : Fin i × Fin j,\n    (fun v : {v : Fin i × Fin j // v ≠ s} => ((GaoLi62.grid i j).degree v.val : ℤ) - 1) ∈\n      LinearMap.range (((GaoLi62.grid i j).lapMatrix ℤ).submatrix\n        (fun v : {v : Fin i × Fin j // v ≠ s} => v.val)\n        (fun v : {v : Fin i × Fin j // v ≠ s} => v.val)).mulVecLin\n\n/-- Gao and Li, Conjecture 6.2, arXiv:2008.10079v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ i j : ℕ, 2 ≤ i → i ≤ j →\n    (GaoLi62.completeMaximalIdentity i j ↔ i = 2 ∧ (j = 2 ∨ j % 3 = 1))\n",
+    "state": "preparing",
+    "target_digest": "0b5281546b4c3902e67dac840ad82f442bb6b327ff22a04e93602a0ffbcd1247"
+  },
+  "target_id": "proposition"
+}
